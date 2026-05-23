@@ -45,3 +45,8 @@ y = np.array(list_of_labels)
 
 print("Shape of X:", X.shape)
 print("Shape of y:", y.shape)
+
+# Saving the Models
+
+np.save("X.npy", X)
+np.save("y.npy", y)
