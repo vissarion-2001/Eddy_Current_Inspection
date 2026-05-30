@@ -3,46 +3,24 @@ import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
 
-X = np.load("X.npy")
-y = np.load("y.npy")
+df_x = pd.read_csv("df_x.csv", header=None)
+df_y = pd.read_csv("df_y.csv", header=None)
+df = pd.read_csv("df.csv", header=None)
 
-dataset = np.hstack([X, y])
+print(df_x.head())
+print(df_y.head())
+print(df.head())
 
-# print the shape of the full Dataset
-print("Shape of the full dataset:", dataset.shape)
-
-# Constructing a pandas Dataframe
-
-df = pd.DataFrame(dataset)
-
-# printing the dataset
-
-# print(df.head())
-
-# Describe the Dataset
-# print(df.info())
-
-def str_to_float(x):
-    try:
-        return int(x)
-    except ValueError:
-        return np.nan
-
-
-for i in range(df.shape[1] - 3):
-    df.iloc[:, i] = df.iloc[:, i].apply(str_to_float)
-
-# Plotting Various Time Series
-
-# print(np.arange(0, df.shape[1] - 3))
-# print(df.iloc[0, :-3].values)
+print(df_x.info())
+print(df_y.info())
+print(df.info())
 
 fig1, ax1 = plt.subplots(figsize=(10, 5))
-for i in range(40, 60):
-    ax1.plot(np.arange(0, df.shape[1] - 3), df.iloc[i, :-3].values)  # Plot the first column of the DataFrame
+for i in range(1, 2):
+    ax1.plot(np.arange(0, df_x.shape[1]), df_x.iloc[i, :].values)  # Plot the first column of the DataFrame
 
-ax1.legend([f"Thick {df.iloc[i, -3]} - Lift-off {df.iloc[i, -2]} - Loc {df.iloc[i, -1]}" for i in range(40, 60)], loc="upper right", fontsize="small")
-ax1.set_title("")
+ax1.legend([f"Thick {df_y.iloc[i, 0]} - Lift-off {df_y.iloc[i, 1]} - Loc {df_y.iloc[i, 2]}" for i in range(40, 60)], loc="upper right", fontsize="small")
+ax1.set_title("Amplitude vs Sampling Points")
 ax1.set_xlabel("Sampling Point")
 ax1.set_ylabel("Amplitude")
 ax1.spines["top"].set_linewidth(10)

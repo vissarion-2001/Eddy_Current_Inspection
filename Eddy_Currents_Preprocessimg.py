@@ -1,5 +1,6 @@
 import json
 import numpy as np
+import pandas as pd
 
 # Opein the JSON file and load the data
 
@@ -8,15 +9,15 @@ with open("aluminum.json", "r") as f:
 
 # Print the data to verify it has been loaded correctly
 
-# print(data)
+print(data)
 
 # printing the datatype of the data
 
-# print(type(data))
+print(type(data))
 
 # Printing the keys of the data
 
-# print(data.keys())
+print(data.keys())
 
 # List of the Keys
 
@@ -34,19 +35,18 @@ list_of_labels = []
 
 for key in lst_k:
     list_of_data.append(data[key][list_of_kk[0]])
-    list_of_labels.append([data[key][list_of_kk[1]][list_of_kkk_mat], data[key][list_of_kk[1]][list_of_kkk_thick], data[key][list_of_kk[1]][list_of_kkk_loc]])
+    list_of_labels.append([int(data[key][list_of_kk[1]][list_of_kkk_mat]), int(data[key][list_of_kk[1]][list_of_kkk_thick]), data[key][list_of_kk[1]][list_of_kkk_loc]])
 
-# Converting the Data to Numpy Arrays
 
-X = np.array(list_of_data)
-y = np.array(list_of_labels)
+print(list_of_data)
 
-# Printing Shapes of the Analysis of the Projects
+df_x = pd.DataFrame(list_of_data)
+df_y = pd.DataFrame(list_of_labels)
+df = pd.concat([df_x,df_y], axis=1)
 
-print("Shape of X:", X.shape)
-print("Shape of y:", y.shape)
+print(df.head())
+print(df.info())
 
-# Saving the Models
-
-np.save("X.npy", X)
-np.save("y.npy", y)
+df_x.to_csv("df_x.csv", index=False, header=None)
+df_y.to_csv("df_y.csv", index=False, header=None)
+df.to_csv("df.csv", index=False, header=None)
